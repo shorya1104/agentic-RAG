@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ragenv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Local Models (Let Docker Compose mount these or keep them out of build context)
+models_local/
+
+# Data and Uploads
+uploads/
+data/
+*.db
+graph_checkpoints.db
+chat.db
+
+# Logs
+logs/
+*.log
+
+# Git
+.git/
+.gitignore
+
+# K8s
+k8s/

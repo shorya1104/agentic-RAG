@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="glass-card">
+
+        <h2>
+
+            <i class="bi bi-person-plus"></i>
+
+            Register
+
+        </h2>
+
+        <form method="POST">
+
+            <input type="text" name="username" class="form-control mb-3" placeholder="Username" required>
+
+            <input type="password" name="password" class="form-control mb-3" placeholder="Password" required>
+
+            <button class="btn btn-success w-100">
+
+                Register
+
+            </button>
+
+        </form>
+
+        <hr>
+
+        <p>
+
+            Already registered?
+
+            <a href="/login">
+                Login
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

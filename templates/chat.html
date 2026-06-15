@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="app-layout">
+
+    <div class="sidebar">
+
+        <div class="logo">Agentic RAG</div>
+
+        <button class="btn btn-primary w-100 mb-3" id="newChatBtn">+ New Chat</button>
+
+        <hr>
+
+        <!-- Upload Form -->
+        <form id="uploadForm" enctype="multipart/form-data" class="mb-3">
+            <label style="font-size:13px;color:#9ca3af;margin-bottom:6px;display:block;">Upload Document</label>
+            <input type="file" id="fileInput" name="file" class="form-control mb-2" style="font-size:13px;">
+            <button type="submit" class="btn btn-success w-100" style="font-size:13px;">Upload Document</button>
+        </form>
+
+        <hr>
+
+        <!-- Uploaded Documents -->
+        <p style="font-size:12px;color:#9ca3af;margin-bottom:6px;">YOUR DOCUMENTS</p>
+        <div id="document-list" style="flex:1;overflow-y:auto;"></div>
+
+        <a href="/logout" class="logout-btn">Logout</a>
+
+    </div>
+
+    <div class="main-chat">
+
+        <div class="chat-header">
+            Welcome, {{ current_user.username }}
+        </div>
+
+        <!-- Single, unique chat messages div -->
+        <div id="chat-messages"></div>
+
+        <!-- Single, unique input area -->
+        <div class="chat-input">
+            <textarea id="question" placeholder="Ask anything about your documents..."></textarea>
+            <button id="sendBtn">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+{% endblock %}

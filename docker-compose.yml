@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # 1. Vector Database
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: agentic-qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: always
+
+  # 2. Relational Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: agentic-postgres
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: chatdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: always
+
+  # 3. Model Inference Server (vLLM)
+  llm-server:
+    image: vllm/vllm-openai:latest
+    container_name: agentic-llm
+    runtime: nvidia # Requires NVIDIA Container Toolkit on host
+    environment:
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount the local models folder directly into the container
+      - ./models_local:/app/models_local
+    # Start vLLM serving the local Qwen model path over OpenAI compatible API
+    command: --model /app/models_local/qwen/qwen2.5-3b --served-model-name qwen2.5-3b --trust-remote-code --max-model-len 2048
+
+  # 4. Agentic RAG App
+  app:
+    build: .
+    container_name: agentic-app
+    ports:
+      - "5000:5000"
+    environment:
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - DATABASE_URL=postgresql://user:password@postgres:5432/chatdb
+      - LLM_API_URL=http://llm-server:8000
+    volumes:
+      - ./uploads:/app/uploads
+      - ./models_local/embeddings:/app/models_local/embeddings # Pass embeddings locally
+    depends_on:
+      - qdrant
+      - postgres
+      - llm-server
+    restart: always
+
+volumes:
+  qdrant_data:
+  pg_data:
